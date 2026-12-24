@@ -96,6 +96,6 @@ These errors each created a fake edge. If you do similar research, check for the
 - In dead pools, real sale prices can differ from the formula. We repeated test 2 with more generous prices and it still lost.
 - We cannot rule out an edge we did not think of. We can only say these ten ideas did not hold.
 
-Not investment advice. Free to share and adapt with credit ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+Not investment advice. Free to share and adapt with credit ([CC BY 4.0](LICENSE)).
 
 *Related: [Why most edges die](https://github.com/onbyledger/why-most-edges-die) · [backtest-lie-detector](https://github.com/onbyledger/backtest-lie-detector)*
