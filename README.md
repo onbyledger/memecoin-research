@@ -28,7 +28,7 @@ All results include estimated costs unless noted. "Median" is the typical trade:
 |---|---|---|---|
 | 1 | Buy during the launch phase, using price rules | 5,088 rules, 1.12 million simulated trades, 20 days | No rule was profitable in both halves of the data |
 | 2 | Buy after the coin moves to the open market | 3,489 coins | Every combination lost. Buying 5 minutes after: typical loss of 98% within an hour |
-| 3 | Be the first outside buyer | 211 launches | In 72.5% of cases the first place was already taken inside the launch itself. Speed does not help |
+| 3 | Be the first outside buyer | 1,211 launches | In 62% of cases the first place was already taken inside the launch itself. Speed does not help there |
 | 4 | Copy the best short-term traders | 1,213 trades | Typical trade −8.4% |
 | 5 | Copy wallets that look like insiders | 772 trades | 17% won, typical trade −11.7% |
 | 6 | Ride coins that show signs of a single operator | 4,180 coins, 60 rules | All 60 lost, even those that won up to 86% of the time |
@@ -43,9 +43,16 @@ All results include estimated costs unless noted. "Median" is the typical trade:
 
 On past calls, a simple rule written in advance won 21 times out of 26. It was the best result of the whole project.
 
-Then we followed the channel live, without money, from 7 November to 23 December. Buying every call and selling at double or at half, 92 coins gave an average loss of 57%, and only 13% ended in profit. A stricter version bought only 7 coins and is ahead, but 7 is far too few to mean anything.
+Then we followed the channel live, without money, from 7 November to 23 December: 92 coins, bought at every call and sold at double or at half. The average result was a loss of 57%.
 
-The rules and the channel's behavior were not identical in the two periods, so this is not a perfect comparison. It is still the clearest reason we have for never trusting a backtest alone.
+That average hides two very different groups:
+
+| Calls | Coins | Won | Typical trade | Average |
+|---|---|---|---|---|
+| Old coins, brought back to life for a few minutes | 63 | 0 | −88% | −86% |
+| New coins | 29 | 12 | −52% | +6% |
+
+The past calls were mostly of the second kind, so the two periods are not a clean comparison. Even so, new coins alone went from a brilliant result to roughly break-even, with too few cases to say more. A stricter rule bought only 7 coins and is ahead, but 7 is far too few to mean anything.
 
 ### Winning 86% of the time and still losing
 
@@ -70,7 +77,7 @@ We mention them because they explain where the money goes, not as a suggestion.
 These errors each created a fake edge. If you do similar research, check for them.
 
 1. **Testing only the coins that made it.** Our first test on insider wallets looked excellent. It used only coins that later reached the open market, which nobody can know in advance. On all coins the profit vanished.
-2. **Two events in the same instant, in the wrong order.** Our rule "bought" at zero and "sold" at the top. It showed a gain of 1,320% that never existed.
+2. **Two events in the same instant, in the wrong order.** Our rule "bought" at zero and "sold" at the top. It showed large gains that never existed.
 3. **Counting the creator's own purchase as ours.** The first buy is the creator's. No one else can have it.
 4. **Bad prices in nearly empty pools.** Small refunds inside a transaction made worthless coins look ten times more valuable.
 5. **Believing the average.** A few enormous winners can hide a hundred losses. Look at the typical trade, then remove the best ones and look again.
@@ -85,7 +92,7 @@ These errors each created a fake edge. If you do similar research, check for the
 ## Limits
 
 - Most samples cover days or weeks, not years. This market changes quickly.
-- Test 3 is small. Tests 4 and 5 cover about two weeks.
+- Tests 4 and 5 cover about two weeks.
 - In dead pools, real sale prices can differ from the formula. We repeated test 2 with more generous prices and it still lost.
 - We cannot rule out an edge we did not think of. We can only say these ten ideas did not hold.
 
