@@ -1,5 +1,7 @@
 # Who Profits from Memecoin Launches?
 
+> **Notice, 25 December 2026.** We found an error in the prices computed for coins after graduation. The results on the open market are being recomputed and should not be used.
+
 **Trade-level evidence on outside buyers.** onbyledger, December 2026
 
 This repository contains a research paper, the fourteen studies on which it is based, and the anonymous data from which the results can be computed again. The question is whether an ordinary buyer, who has no part in the creation of a coin and no private information, can earn money on newly issued memecoins. We recorded the trades of a large launch platform on Solana for two weeks in October 2026, a total of 558,527 coins, and tested the strategies that are usually proposed to such a buyer. We did not find one with a reliable positive return.
