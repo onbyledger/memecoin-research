@@ -1,0 +1,6 @@
+coin_type,coins,graduated,completed_in_creation_block,median_trades,trades_90th_percentile,median_largest_reserve_sol,largest_reserve_90th_percentile_sol,with_clean_first_hour,median_buyers_first_hour,buyers_first_hour_90th_percentile,share_without_outside_buyers,share_empty_after_1h
+standard,291802,8291.0,5093,10.0,178.0,2.081,23.27,60872.0,4.0,74.0,0.2078,0.835
+special mode,138265,2817.0,0,41.0,239.0,0.594,3.14,32923.0,4.0,21.0,0.0083,0.9742
+never traded,68855,0.0,0,0.0,0.0,,,15398.0,,,,
+other currency,54611,753.0,2,10.0,159.0,,,11041.0,,,,
+partly seen,4994,121.0,0,28.0,445.6999999999998,5.264,29.49,607.0,,,,

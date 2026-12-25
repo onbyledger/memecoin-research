@@ -1,101 +1,78 @@
-# Memecoin research: is there an edge for an ordinary buyer?
+# Who Profits from Memecoin Launches?
 
-**Short answer: we did not find one that holds.**
+**Trade-level evidence on outside buyers.** onbyledger, December 2026
 
-Two advantages are known, and neither belongs to the ordinary buyer: **inside information** and **creating the coins**. We have not tested either one live, and we do not describe how they work in practice.
+This repository contains a research paper, the fourteen studies on which it is based, and the anonymous data from which the results can be computed again. The question is whether an ordinary buyer, who has no part in the creation of a coin and no private information, can earn money on newly issued memecoins. We recorded the trades of a large launch platform on Solana for two weeks in October 2026, a total of 558,527 coins, and tested the strategies that are usually proposed to such a buyer. We did not find one with a reliable positive return.
 
-This page collects what we tested between August and December 2026, mostly on Solana launchpad coins. It contains no trading bot and no signals.
+The paper can be read as a [PDF](paper/who-profits-from-memecoin-launches.pdf) or as a [page on this site](paper/who-profits-from-memecoin-launches.md).
 
-## The big picture
+## Main results
 
-On two days in October we rebuilt the accounts of every wallet we recorded buying newly launched coins, fees included. Coins with signs of being run by a single operator were left out.
+We first measured the result of every wallet in the first hour of 59,698 coins. Creators gained 38.8 percent of what they spent. The wallets that bought in the block in which the coin was created gained 11.5 percent, or 35.8 percent if we follow the tokens that they moved to other wallets before selling. All the buyers who arrived later spent 1.65 million SOL and lost 139,191, which is 8.4 percent of their purchases. As a group they lost in every one of the 133 hours in which they traded. Of the 414,521 wallets that bought coins created by others, 20.1 percent finished with a gain.
 
-| | |
-|---|---|
-| Wallets that bought | 571,000 |
-| Wallets in profit | 14.5% |
-| Result of all buyers together | about −280,000 SOL |
+**Figure 1. Result of all wallets by the time of their first purchase**
 
-A small group did win day after day. When we looked at who they were, they were almost all creators of the coins, or wallets acting together with them.
+*Notes.* Result as a percentage of purchases, after the reallocation of transferred tokens. Standard coins not completed at birth. The three series use coins with a clean window of ten minutes, one hour and six hours. Bars are 95 percent confidence intervals from standard errors clustered by hour.
 
-**The people with a lasting advantage were not better at choosing coins. They were on the other side of the sale.**
+![Figure 1](figures/accounts-by-arrival.png)
 
-## What we tested
+We then simulated the strategies of an outside buyer, with fees, delay and the effect of the order on the price. A purchase of every coin one block after its creation, about a quarter of a second, loses 11.8 percent in an hour, with a standard error of 1.0. A purchase made before every other wallet would have a gain, but that place is not available to a person who reacts to the launch.
 
-All results include estimated costs unless noted. "Median" is the typical trade: half did better, half did worse.
+Several signals contain information, and the price already includes it. Coins that collect 40 SOL graduate to the open market in 26.1 percent of cases, and a buyer at that point needs 38.4 percent to break even. A simple model predicts graduation well, and the coins that it prefers lose more than the others. Some wallets repeat their gains from one week to the next, and those who copy them lose 4.0 percent per trade, because they buy after the wallet has moved the price and sell after it has sold.
 
-| # | Idea | Sample | Result |
-|---|---|---|---|
-| 1 | Buy during the launch phase, using price rules | 5,088 rules, 1.12 million simulated trades, 20 days | No rule was profitable in both halves of the data |
-| 2 | Buy after the coin moves to the open market | 3,489 coins | Every combination lost. Buying 5 minutes after: typical loss of 98% within an hour |
-| 3 | Be the first outside buyer | 1,211 launches | In 62% of cases the first place was already taken inside the launch itself. Speed does not help there |
-| 4 | Copy the best short-term traders | 1,213 trades | Typical trade −8.4% |
-| 5 | Copy wallets that look like insiders | 772 trades | 17% won, typical trade −11.7% |
-| 6 | Ride coins that show signs of a single operator | 4,180 coins, 60 rules | All 60 lost, even those that won up to 86% of the time |
-| 7 | Buy after a jump of 30% or more | 151 trades | Average +22%, typical trade −17%. Without the best five trades the average is −4% |
-| 8 | Follow a public "calls" channel | 26 past calls, then 92 live ones without money | See below |
-| 9 | Provide liquidity at the moment a coin reaches the open market | 49 pools | None in profit after 24 hours. About 11% of the deposit was left |
-| 10 | Buy and sell on a grid, on six large memecoins | 2024 to 2026 | Sharpe −1.2 buying, −1.5 selling short |
+The advantages that we can identify belong to the wallets that create coins and to those that appear to know about a launch before it is public. We did not test either position with live operations. We have no evidence that a new participant would obtain the same results, and we do not describe how launches are organised. In the European Union, for example, an offer of tokens to the public is subject to the requirements of [Regulation (EU) 2023/1114](https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-4-offers-public-crypto-assets-other).
 
-## Three results worth explaining
+During the work we also obtained many results that were positive and wrong. A purchase that loses 11.8 percent on all the coins appears to gain 311.5 percent if it is measured only on the coins that later succeeded. The folder [`mistakes`](mistakes/README.md) describes these errors, their size and the way in which each one was found.
 
-### The channel that worked until we watched it live
+## Studies
 
-On past calls, a simple rule written in advance won 21 times out of 26. It was the best result of the whole project.
+Each study has its own file with the question, the sample, the method, the results, an example and the limits. The [common definitions](studies/00-definitions.md) explain how the market works and how the returns are computed.
 
-Then we followed the channel live, without money, from 7 November to 23 December: 92 coins, bought at every call and sold at double or at half. The average result was a loss of 57%.
+**Table 1. The studies and their main results**
 
-That average hides two very different groups:
+*Notes.* Returns are net of fees and price impact, in percent of the amount invested. The results of studies 1 and 11 and the first part of study 5 are measured on the operations of other wallets. All the others are simulated on recorded data.
 
-| Calls | Coins | Won | Typical trade | Average |
-|---|---|---|---|---|
-| Old coins, brought back to life for a few minutes | 63 | 0 | −88% | −86% |
-| New coins | 29 | 12 | −52% | +6% |
+| Study | Sample | Main result |
+|:--|:--|:--|
+| [1. Accounts of all wallets](studies/01-accounts-of-all-wallets.md) | 59,698 coins, first hour | Creators gained 38.8 percent of their purchases and wallets of the creation block 11.5. Later buyers lost 8.4. |
+| [2. The first seconds](studies/02-first-seconds.md) | 59,627 coins | A purchase one block after the creation loses 11.8 percent in an hour. 2.3 percent of these purchases are ahead. |
+| [3. Price rules during the launch](studies/03-price-rules.md) | 5,400 rules, 2,664 with enough trades | No rule has a reliable positive result. The best has a mean of 2.15 percent and a t-statistic of 1.21. |
+| [4. Buying after graduation](studies/04-buying-after-graduation.md) | 7,790 coins | A purchase after five minutes loses 45.5 percent in an hour in later graduates and 51.1 in coins completed at birth. |
+| [5. Copying profitable wallets](studies/05-copying-profitable-wallets.md) | 49,787 copies | Some wallets repeat their gains. Those who copy them lose 4.0 percent per trade. |
+| [6. Following wallets that look informed](studies/06-copying-wallets-that-look-informed.md) | 400 coins | 31.1 percent of their coins graduate, and a follower loses 10.5 percent. |
+| [7. Coins completed in the creation block](studies/07-coins-completed-at-birth.md) | 5,090 coins, 60 exit rules | All the averages are negative, with a share of winning trades of up to 74.5 percent. |
+| [8. Buying after a jump](studies/08-buying-after-a-jump.md) | 1,213 coins, and 37 days of six large coins | New coins lose 17.2 percent in an hour. The large coins gain 41.2 percent in a week, but they were chosen because they are large today. |
+| [9. A public channel of calls](studies/09-calls-channel.md) | 31 past calls and 92 live | 24 of the 31 past calls are ahead at the time displayed by the channel. Live, the average call lost 56.9 percent. |
+| [10. Liquidity at the opening of the pool](studies/10-opening-liquidity.md) | 54 pools | After a day the median deposit has 10.9 percent of its value, and none is ahead. |
+| [11. Providing liquidity to new coins](studies/11-providing-liquidity.md) | 668,520 positions | The best providers of the first period gain 0.20 percent in the second on small deposits and nothing on all their deposits. |
+| [12. A grid of orders on large memecoins](studies/12-grid-on-large-coins.md) | Six coins, 1,065 days | The best of 16 versions has a Sharpe ratio of 0.87 in the first sample and −1.20 in the second. |
+| [13. The odds of graduation and their price](studies/13-graduation-odds.md) | 2,089 coins at 40 SOL, 565 at 80 | The probability of graduation is below the one needed to break even at every level. At 40 SOL it is 26.1 percent against 38.4. |
+| [14. Predicting graduation](studies/14-predicting-graduation.md) | 59,569 coins | A simple model has an area under the ROC curve of 0.95. The tenth of the coins with the best prediction loses 37.4 percent. |
 
-The past calls were mostly of the second kind, so the two periods are not a clean comparison. Even so, new coins alone went from a brilliant result to roughly break-even, with too few cases to say more. A stricter rule bought only 7 coins and is ahead, but 7 is far too few to mean anything.
+## Contents of the repository
 
-### Winning 86% of the time and still losing
+| Folder | Content |
+|:--|:--|
+| [`paper`](paper/) | The paper, in PDF and in Markdown |
+| [`studies`](studies/) | The definitions and the fourteen studies |
+| [`mistakes`](mistakes/README.md) | The errors that produced false profits |
+| [`data`](data/DICTIONARY.md) | Twenty-four anonymous tables and their dictionary |
+| [`figures`](figures/) | The figures of the paper and of the studies |
 
-Some coins rise slowly and steadily, and look safe. Then the price falls by 70 to 99% almost at once, sometimes within a single block. Many small wins do not pay for one such fall. In the cases we examined closely, there was no warning and no time to leave.
-
-### Good traders exist, but you cannot follow them
-
-Among 23,374 active wallets that were not creators, 30 did very well in two separate weeks. Chance alone would give about 2. So skill is real.
-
-But they hold a coin for about 24 seconds. Whoever copies them buys after they buy and sells after they sell. That delay, plus fees, is larger than their whole margin.
-
-## The two known advantages
-
-**Inside information.** Knowing about a launch, a listing or a sale before others do. Seen from outside it cannot be copied: when a wallet's move becomes visible, the price has already moved. Depending on the case and the country, using it can also be illegal.
-
-**Creating the coins.** Creators and those close to them get in before anyone else can. In our data this is where the persistent winners were. We have no live results. Offering a token to the public also carries legal duties in many places, including the European Union.
-
-We mention them because they explain where the money goes, not as a suggestion.
-
-## Mistakes we made
-
-These errors each created a fake edge. If you do similar research, check for them.
-
-1. **Testing only the coins that made it.** Our first test on insider wallets looked excellent. It used only coins that later reached the open market, which nobody can know in advance. On all coins the profit vanished.
-2. **Two events in the same instant, in the wrong order.** Our rule "bought" at zero and "sold" at the top. It showed large gains that never existed.
-3. **Counting the creator's own purchase as ours.** The first buy is the creator's. No one else can have it.
-4. **Bad prices in nearly empty pools.** Small refunds inside a transaction made worthless coins look ten times more valuable.
-5. **Believing the average.** A few enormous winners can hide a hundred losses. Look at the typical trade, then remove the best ones and look again.
-
-## How we worked
-
-- Transactions recorded directly from the blockchain as they happened, including coins that died within minutes.
-- Prices computed from the pool's own formula, with our order included, instead of the last price on a chart.
-- Rules chosen on one period and checked on another.
-- Failures reported together with everything else.
+The dictionary of the data describes every column and explains how to compute the averages and the standard errors. The programs that we used are not included, and the methods are described in words and formulas. Coins and wallets have random codes. We do not publish addresses, names of coins or the name of the channel that we studied, and the data are not meant to identify any person.
 
 ## Limits
 
-- Most samples cover days or weeks, not years. This market changes quickly.
-- Tests 4 and 5 cover about two weeks.
-- In dead pools, real sale prices can differ from the formula. We repeated test 2 with more generous prices and it still lost.
-- We cannot rule out an edge we did not think of. We can only say these ten ideas did not hold.
+The main sample covers two weeks on one platform, and other periods can be different. The returns of the strategies are simulated, on the assumption that a purchase of 0.1 SOL would not have changed the behaviour of the others. A wallet is not a person, and some of the wallets that we count as outside buyers may belong to creators. The section on limitations of the paper discusses these points, and every study lists its own. We cannot exclude an advantage that we did not think of.
 
-Not investment advice. Free to share and adapt with credit ([CC BY 4.0](LICENSE)).
+## Earlier version
 
-*Related: [Why most edges die](https://github.com/onbyledger/why-most-edges-die) · [backtest-lie-detector](https://github.com/onbyledger/backtest-lie-detector)*
+A shorter version of this page was published on 24 December 2026. It reported results from several smaller samples collected since August, and some of those samples no longer exist. The calculations were repeated for the present version, and where the numbers differ the present ones replace them. The largest change concerns the purchase after a sudden rise of the price. The first version reported an average gain of 22 percent on 151 trades held for three days, which came from five of them, in a list of coins that were still traded. The new sample includes the coins that disappeared, and its 1,213 trades have an average loss of 17.2 percent after one hour.
+
+## Citation and licence
+
+onbyledger. 2026. *Who Profits from Memecoin Launches? Trade-Level Evidence on Outside Buyers.* Working paper, December 2026.
+
+The text, the figures and the data can be shared and adapted with credit under the [CC BY 4.0](LICENSE) licence. Nothing in this repository is investment advice.
+
+Related repositories: [Why most edges die](https://github.com/onbyledger/why-most-edges-die) and [backtest-lie-detector](https://github.com/onbyledger/backtest-lie-detector).
