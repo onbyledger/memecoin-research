@@ -12,7 +12,7 @@ A sample of graduated coins measures $E[R\mid G]$. If the probability of $G$ is 
 
 ## How large it is
 
-Table 1 applies several errors to the same strategy, a purchase of 0.1 SOL one block after the creation of each coin and a sale after one hour. The correct mean is −11.8 percent. If we keep only the 554 coins that graduated within the hour, the mean becomes 311.5 percent. Nothing else has changed, and every single return in this smaller sample is computed correctly.
+Table 1 applies several errors to the same strategy, a purchase of 0.1 SOL one block after the creation of each coin and a sale after one hour. The correct mean is −11.2 percent. If we keep only the 554 coins that graduated within the hour, the mean becomes 383.6 percent. Nothing else has changed, and every single return in this smaller sample is computed correctly.
 
 **Table 1. One strategy measured with different errors**
 
@@ -20,20 +20,20 @@ Table 1 applies several errors to the same strategy, a purchase of 0.1 SOL one b
 
 | Calculation | Coins | Mean | Median | Won, % |
 |:--|--:|--:|--:|--:|
-| Correct calculation | 59,627 | −11.8 (1.0) | −8.6 | 2.3 |
+| Correct calculation | 59,627 | −11.2 (1.0) | −8.6 | 2.3 |
 | *Error in the choice of the coins* | | | | |
-| Only coins that later graduated | 554 | 311.5 (97.0) | −85.3 | 30.9 |
-| Only coins still traded after five minutes | 29,023 | −11.5 (2.1) | −13.6 | 4.4 |
+| Only coins that later graduated | 554 | 383.6 (100.2) | −33.1 | 35.7 |
+| Only coins still traded after five minutes | 29,023 | −10.2 (2.2) | −13.5 | 4.5 |
 | *Error in the price of purchase* | | | | |
-| Filled before all the other buyers | 59,627 | 8.2 (1.4) | −2.5 | 6.8 |
-| No commissions and no price impact | 59,627 | −9.5 (1.1) | −6.3 | 5.9 |
+| Filled before all the other buyers | 59,627 | 9.6 (1.4) | −2.5 | 7.0 |
+| No commissions and no price impact | 59,627 | −8.8 (1.1) | −6.3 | 6.0 |
 | *Error in the price of sale* | | | | |
-| Sold at the highest price of the hour | 59,627 | 31.8 (1.8) | −2.2 | 37.0 |
-| Stop at −20 percent, filled two blocks later | 59,627 | −8.8 (0.8) | −8.5 | 2.6 |
-| Stop at −20 percent, filled exactly at −20 | 59,627 | −7.0 (0.9) | −8.6 | 1.8 |
+| Sold at the highest price of the hour | 59,627 | 33.3 (1.9) | −2.2 | 37.0 |
+| Stop at −20 percent, filled two blocks later | 59,627 | −8.3 (0.8) | −8.4 | 2.6 |
+| Stop at −20 percent, filled exactly at −20 | 59,627 | −6.6 (0.9) | −8.6 | 1.9 |
 | *Two errors together* | | | | |
-| Before all the others, only coins that graduated | 554 | 771.8 (138.2) | −71.4 | 34.7 |
-| Highest price, only coins that graduated | 554 | 1,493.0 (139.0) | 862.6 | 100.0 |
+| Before all the others, only coins that graduated | 554 | 925.8 (143.4) | 10.1 | 55.4 |
+| Highest price, only coins that graduated | 554 | 1,655.1 (144.0) | 993.3 | 100.0 |
 | *Special-mode coins* | | | | |
 | Correct price | 32,923 | −8.6 (1.6) | −71.1 | 27.7 |
 | Price computed with the formula of standard coins | 32,923 | −5.4 (0.3) | −3.1 | 0.5 |
@@ -42,9 +42,9 @@ The size of the bias depends on how strongly the condition is related to the ret
 
 ## Where we met it
 
-Our first study of wallets that look informed used a table of graduated coins that had been prepared for another purpose. The result was very good. When we repeated it on all coins the average return of following these wallets was −10.5 percent instead of 17.0 (study 6). We found the problem by checking how the list of coins had been built. It did not contain a single coin that had failed.
+Our first study of wallets that look informed used a table of graduated coins that had been prepared for another purpose. The result was very good. When we repeated it on all coins the average return of following these wallets was −7.2 percent instead of 29.2 (study 6). We found the problem by checking how the list of coins had been built. It did not contain a single coin that had failed.
 
-The second case was a programming error. In the calculation of the price rules of study 3, coins that never graduated had no block of graduation, and the missing value was replaced by a very large number. The number did not fit in the space reserved for it and became zero. The program then considered these coins as already graduated at birth and skipped them. Only the coins that would graduate in the future were left. In this version 594 of 684 rules had a t-statistic above 3 in both halves of the sample, and the best had a mean of 244 percent (Table 2). We noticed the error because the number of rules with enough trades had fallen from 2,664 to 684, and the number of signals from 286,528 to 14,838.
+The second case was a programming error. In the calculation of the price rules of study 3, coins that never graduated had no block of graduation, and the missing value was replaced by a very large number. The number did not fit in the space reserved for it and became zero. The program then considered these coins as already graduated at birth and skipped them. Only the coins that would graduate in the future were left. In this version 644 of 684 rules had a t-statistic above 3 in both halves of the sample, and the best had a mean of 293 percent (Table 2). We noticed the error because the number of rules with enough trades had fallen from 2,664 to 684, and the number of signals from 286,528 to 14,838.
 
 **Table 2. The price rules of study 3, correct and with two errors of ours**
 
@@ -53,12 +53,12 @@ The second case was a programming error. In the calculation of the price rules o
 |  | Correct | Purchases on a completed curve | Only coins that graduated |
 |:--|--:|--:|--:|
 | Rules with at least 100 trades in each half | 2,664 | 2,664 | 684 |
-| Rules with a positive mean in both halves | 12 | 372 | 655 |
-| Rules with a t-statistic above 3 in both halves | 0 | 360 | 594 |
-| Mean return of all rules, first half, % | −8.9 | 609.8 | 44.7 |
-| Mean return of all rules, second half, % | −9.6 | 315.8 | 44.3 |
-| Best mean over the whole sample, % | 2.2 | 12,770.3 | 244.1 |
-| Rank correlation of the means in the two halves | 0.84 | 0.88 | 0.93 |
+| Rules with a positive mean in both halves | 19 | 387 | 665 |
+| Rules with a t-statistic above 3 in both halves | 0 | 360 | 644 |
+| Mean return of all rules, first half, % | −7.6 | 617.7 | 52.6 |
+| Mean return of all rules, second half, % | −8.6 | 321.0 | 50.5 |
+| Best mean over the whole sample, % | 2.8 | 12,942.2 | 293.1 |
+| Rank correlation of the means in the two halves | 0.76 | 0.84 | 0.93 |
 
 This case has a further lesson. The division of the sample in two halves did not help, because the same error was present in both. A result that repeats in a second sample is protected against luck and has no protection against a systematic mistake.
 

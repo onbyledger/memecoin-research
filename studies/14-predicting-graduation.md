@@ -45,21 +45,21 @@ The probabilities are also realistic out of sample. In the tenth of the coins wi
 
 | Group | Coins | Predicted, % | Graduated, % | Median reserve, SOL | Mean return | Median return | Won, % |
 |:--|--:|--:|--:|--:|--:|--:|--:|
-| 1 | 3,453 | 0.01 | 0.00 | 0.00 | −2.3 (0.1) | −2.5 | 0.4 |
-| 2 | 3,452 | 0.01 | 0.03 | 0.00 | −2.4 (0.1) | −2.5 | 0.9 |
-| 3 | 3,453 | 0.01 | 0.03 | 0.00 | −2.4 (0.1) | −2.5 | 1.1 |
-| 4 | 3,452 | 0.02 | 0.06 | 0.05 | −2.3 (0.6) | −2.7 | 1.2 |
-| 5 | 3,453 | 0.02 | 0.12 | 0.36 | −4.1 (0.2) | −4.4 | 2.3 |
+| 1 | 3,453 | 0.01 | 0.00 | 0.00 | −2.3 (0.1) | −2.5 | 0.5 |
+| 2 | 3,452 | 0.01 | 0.03 | 0.00 | −2.4 (0.1) | −2.5 | 1.0 |
+| 3 | 3,453 | 0.01 | 0.03 | 0.00 | −2.5 (0.1) | −2.5 | 0.8 |
+| 4 | 3,452 | 0.02 | 0.06 | 0.05 | −2.1 (0.7) | −2.6 | 1.3 |
+| 5 | 3,453 | 0.02 | 0.12 | 0.36 | −4.0 (0.2) | −4.4 | 2.3 |
 | 6 | 3,452 | 0.04 | 0.00 | 0.69 | −6.1 (0.1) | −6.5 | 1.7 |
-| 7 | 3,452 | 0.07 | 0.06 | 1.18 | −8.0 (0.7) | −9.3 | 2.4 |
-| 8 | 3,453 | 0.17 | 0.09 | 2.23 | −14.2 (0.3) | −15.0 | 2.0 |
-| 9 | 3,452 | 0.65 | 0.35 | 5.03 | −24.8 (0.7) | −27.5 | 2.6 |
-| 10 | 3,453 | 8.07 | 7.33 | 15.93 | −37.4 (2.2) | −54.9 | 5.6 |
+| 7 | 3,452 | 0.07 | 0.06 | 1.18 | −7.8 (0.8) | −9.3 | 2.4 |
+| 8 | 3,453 | 0.17 | 0.09 | 2.23 | −14.1 (0.3) | −15.0 | 2.0 |
+| 9 | 3,452 | 0.65 | 0.35 | 5.03 | −24.4 (0.8) | −27.5 | 2.7 |
+| 10 | 3,453 | 8.07 | 7.33 | 15.93 | −34.1 (2.4) | −54.6 | 6.0 |
 | *Coins with the highest predicted probability* | | | | | | | |
-| Top 1 percent | 346 | 31.05 | 29.48 | 45.69 | −40.0 (10.0) | −83.4 | 7.2 |
-| Top 0.5 percent | 173 | 39.75 | 37.57 | 56.92 | −33.2 (16.2) | −87.6 | 8.1 |
+| Top 1 percent | 346 | 31.05 | 29.48 | 45.69 | −33.4 (10.8) | −82.6 | 7.8 |
+| Top 0.5 percent | 173 | 39.75 | 37.57 | 56.92 | −26.8 (17.3) | −86.3 | 8.7 |
 
-The returns go in the opposite direction, as Figure 1 shows. The group with the highest probability of success has the worst average return, −37.4 percent (2.2). In the groups with the lowest scores a purchase loses little more than the fees, because in most of these coins nobody trades after us. Even among the best one percent of the coins, where 29.5 percent graduate, the average return is −40.0 percent (10.0). At the price paid for these coins the share needed to break even would be 47.4 percent.
+The returns go in the opposite direction, as Figure 1 shows. The group with the highest probability of success has the worst average return, −34.1 percent (2.4). In the groups with the lowest scores a purchase loses little more than the fees, because in most of these coins nobody trades after us. Even among the best one percent of the coins, where 29.5 percent graduate, the average return is −33.4 percent (10.8). At the price paid for these coins the share needed to break even would be 47.4 percent.
 
 ![Figure 1](../figures/prediction-deciles.png)
 
@@ -67,7 +67,7 @@ The returns go in the opposite direction, as Figure 1 shows. The group with the 
 
 ## An example
 
-A coin in the highest group has a median reserve of 15.9 SOL at the thirtieth second. The purchase is made at a price 2.3 times higher than the first price of the curve. If the coin graduates the price at graduation is 6.3 times the price paid. If it returns to zero the loss is 58 percent. With 7.3 percent of successes the first outcome is too rare to pay for the second. The break-even share at that price is 10.2 percent.
+A coin in the highest group has a median reserve of 15.9 SOL at the thirtieth second. The purchase is made at a price 2.3 times the first price of the curve. If the coin graduates the price at graduation is 6.3 times the price paid. If it returns to zero the loss is 58 percent. With 7.3 percent of successes the first outcome is too rare to pay for the second. The break-even share at that price is 10.2 percent.
 
 ## What we conclude
 

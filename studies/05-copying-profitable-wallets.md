@@ -20,11 +20,11 @@ The copy buys 0.1 SOL two blocks after the first purchase of the wallet in a coi
 
 A calculation on the curve shows how a wallet can gain while its followers do not. Suppose that the reserve is 10 SOL and a wallet buys with 1 SOL. Its purchase raises the price by 5.0 percent. A follower then buys with 0.1 SOL at the higher price. Other buyers add 2 SOL. The wallet sells everything, which lowers the price by 5.0 percent, and the follower sells after it. The wallet earns 7.6 percent after fees and the follower 1.9 percent. If the other buyers add 1 SOL instead of 2, the wallet earns 2.8 percent and the follower loses 2.7 percent. The follower pays the price impact of the wallet twice.
 
-A real case is the wallet with code W263656. In the first half it bought 197 coins and gained 40.5 SOL on purchases of 450. In the second half it bought 349 coins and gained 67.9 SOL on 794, or 8.6 percent. The 347 simulated copies of its trades in the second half returned −4.5 percent on average.
+A real case is the wallet with code W088734. In the first half it bought 93 coins and gained 9.0 SOL on purchases of 103. In the second half it bought 195 coins and gained 21.1 SOL on 242, or 8.7 percent. The 179 simulated copies of its trades in the second half returned −3.2 percent on average.
 
 ## Results
 
-Some wallets are repeatedly profitable. Table 1 shows that 2,545 active wallets were good in the first half, against about 198 expected by chance. Among the 10,158 wallets active in both halves, 718 were good in the first and 271 of these were good again in the second. If the halves were independent the number would be about 49. A wallet that was good in the first half has a probability of 37.7 percent of being good in the second, against 3.4 percent for the others.
+Some wallets are repeatedly profitable. Table 1 shows that 2,550 active wallets were good in the first half, against about 203 expected by chance. Among the 10,158 wallets active in both halves, 717 were good in the first and 279 of these were good again in the second. If the halves were independent the number would be about 50. A wallet that was good in the first half has a probability of 38.9 percent of being good in the second, against 3.5 percent for the others.
 
 **Table 1. Persistence of good results**
 
@@ -33,14 +33,14 @@ Some wallets are repeatedly profitable. Table 1 shows that 2,545 active wallets 
 |  | First half | Second half |
 |:--|--:|--:|
 | Active wallets | 22,434 | 34,863 |
-| Good wallets | 2,545 | 1,835 |
-| Good wallets expected by chance | 198 | 259 |
+| Good wallets | 2,550 | 1,905 |
+| Good wallets expected by chance | 203 | 276 |
 | Active in both halves |  | 10,158 |
-| Good in the first half, among these | 718 |  |
-| Good in both halves |  | 271 |
-| Expected in both if the halves were independent |  | 49 |
+| Good in the first half, among these | 717 |  |
+| Good in both halves |  | 279 |
+| Expected in both if the halves were independent |  | 50 |
 
-The 718 good wallets bought 83,767 SOL in the second half and gained 19.1 percent. The other active wallets lost 9.6 percent.
+The 717 good wallets bought 83,530 SOL in the second half and gained 19.0 percent. The other active wallets lost 9.4 percent.
 
 The copies do not share this result. Table 2 and Figure 1 divide the wallets into ten groups by their return in the first half. The return of the wallets themselves in the second half increases steadily from the first group to the last. The return of their copies is negative in every group, and it is not highest for the best wallets.
 
@@ -50,24 +50,24 @@ The copies do not share this result. Table 2 and Figure 1 divide the wallets int
 
 | Group | Own return, first half | Own return, second half | Wallets ahead, second half | Mean return of copies | Copies |
 |:--|--:|--:|--:|--:|--:|
-| 1 | −58.3 | −43.7 | 0.9 | −11.6 (1.2) | 47,625 |
-| 2 | −45.8 | −33.2 | 2.2 | −9.5 (0.6) | 41,720 |
-| 3 | −29.9 | −24.3 | 12.8 | −11.3 (0.5) | 33,154 |
-| 4 | −15.6 | −8.3 | 17.9 | −9.2 (0.4) | 36,406 |
-| 5 | −8.7 | −5.4 | 23.8 | −7.8 (0.4) | 40,938 |
-| 6 | −5.0 | −4.4 | 18.4 | −5.6 (0.3) | 42,719 |
-| 7 | −2.3 | −0.1 | 21.7 | −3.9 (0.2) | 63,652 |
-| 8 | 0.6 | 0.4 | 41.9 | −3.8 (0.2) | 143,208 |
-| 9 | 4.5 | 1.0 | 44.9 | −4.9 (0.3) | 83,487 |
-| 10 | 51.6 | 28.3 | 48.2 | −6.4 (0.3) | 43,416 |
+| 1 | −57.9 | −43.4 | 0.9 | −10.7 (1.1) | 47,440 |
+| 2 | −45.3 | −32.8 | 2.3 | −8.9 (0.5) | 41,466 |
+| 3 | −29.5 | −23.9 | 13.0 | −10.1 (0.5) | 33,217 |
+| 4 | −15.3 | −7.9 | 19.0 | −8.0 (0.4) | 36,729 |
+| 5 | −8.5 | −4.9 | 23.8 | −6.8 (0.4) | 41,234 |
+| 6 | −4.8 | −4.3 | 19.4 | −5.1 (0.3) | 42,740 |
+| 7 | −2.3 | −0.2 | 21.7 | −3.6 (0.2) | 67,309 |
+| 8 | 0.6 | 0.4 | 42.9 | −3.6 (0.2) | 141,489 |
+| 9 | 4.5 | 1.2 | 46.5 | −4.5 (0.3) | 81,364 |
+| 10 | 51.7 | 28.8 | 48.8 | −5.5 (0.3) | 43,337 |
 
 ![Figure 1](../figures/copying-by-decile.png)
 
 **Figure 1.** Return in the second half of the wallets active in both halves and of the trades that copy them, by group of the return of the wallet in the first half.
 
-Table 3 gives more detail. The 49,787 copies of good wallets have a mean return of −3.95 percent (0.22) and a median of −4.5 percent. The loss is smaller than for copies of all wallets, which is 12.6 percent, but it is far from zero in terms of standard errors. A delay of five seconds instead of half a second does not change the mean. Leaving after a fixed hour is much worse, because good wallets keep a coin for a very short time. Their median holding time is 11 seconds, against 44 for the other wallets.
+Table 3 gives more detail. The 49,746 copies of good wallets have a mean return of −3.77 percent (0.22) and a median of −4.4 percent. The loss is smaller than for copies of all wallets, which is 11.8 percent, but it is far from zero in terms of standard errors. In the pools, where an order of the same size moves the price less, the copies lose 1.8 percent on average (0.5) and the median copy breaks even. A delay of five seconds instead of half a second does not change the mean. Leaving after a fixed hour is much worse, because good wallets keep a coin for a very short time. Their median holding time is 11 seconds, against 44 for the other wallets.
 
-The two results can be compared on the same purchases. In the 41,699 copied purchases of at least 0.1 SOL the good wallets gained 5.3 percent on average and 0.95 percent in the median case. The copies of these purchases lost 4.0 percent on average and 4.7 percent in the median case, and the copy did worse than the wallet in 75 percent of cases. A part of the difference arises at the entry. On the curve the price rises by 5.5 percent in the median case, and by 11.0 percent on average, between the instant before the purchase of the wallet and the execution of the copy two blocks later. The order of the wallet itself accounts for 2.4 and 4.5 percent, and the rest is due to other buyers who arrive in the same half second.
+The two results can be compared on the same purchases. In the 41,655 copied purchases of at least 0.1 SOL the good wallets gained 5.3 percent on average and 1.0 percent in the median case. The copies of these purchases lost 3.8 percent on average and 4.6 percent in the median case, and the copy did worse than the wallet in 75 percent of cases. A part of the difference arises at the entry. On the curve the price rises by 5.5 percent in the median case, and by 11.0 percent on average, between the instant before the purchase of the wallet and the execution of the copy two blocks later. The order of the wallet itself accounts for 2.4 and 4.5 percent, and the rest is due to other buyers who arrive in the same half second.
 
 **Table 3. Copying other wallets in the second half**
 
@@ -75,21 +75,21 @@ The two results can be compared on the same purchases. In the 41,699 copied purc
 
 | Copied wallets | Copies | Mean | Median | Won, % |
 |:--|--:|--:|--:|--:|
-| All wallets | 1,692,256 | −12.6 (1.4) | −8.2 | 29.3 |
-| Good wallets of the first half | 49,787 | −4.0 (0.2) | −4.5 | 33.8 |
-| Good wallets, on the curve only | 41,023 | −4.5 (0.2) | −5.6 | 30.5 |
-| Good wallets, in the pool only | 8,764 | −1.5 (0.6) | −0.2 | 49.0 |
-| Good wallets, with a delay of 20 blocks | 49,765 | −4.0 (0.2) | −3.3 | 30.3 |
-| Good wallets, sold after one hour, whatever the wallet does | 49,787 | −36.5 (2.5) | −48.9 | 6.5 |
-| Good wallets, once per coin | 10,276 | −3.5 (0.3) | −4.6 | 28.7 |
+| All wallets | 1,692,232 | −11.8 (1.3) | −7.9 | 30.1 |
+| Good wallets of the first half | 49,746 | −3.8 (0.2) | −4.4 | 34.1 |
+| Good wallets, on the curve only | 41,021 | −4.2 (0.2) | −5.5 | 30.7 |
+| Good wallets, in the pool only | 8,725 | −1.8 (0.5) | 0.0 | 49.9 |
+| Good wallets, with a delay of 20 blocks | 49,724 | −3.8 (0.2) | −3.2 | 30.5 |
+| Good wallets, sold after one hour, whatever the wallet does | 49,746 | −33.8 (2.5) | −48.3 | 7.0 |
+| Good wallets, once per coin | 10,272 | −3.4 (0.3) | −4.6 | 29.0 |
 | *Wallets chosen for the past return of their copies* | | | | |
-| Above 0 | 91,232 | −5.4 (0.5) | −6.7 | 33.7 |
-| Above 5 percent | 38,392 | −6.6 (0.9) | −8.8 | 32.5 |
-| Above 10 percent | 21,010 | −7.8 (1.1) | −9.6 | 30.9 |
-| Above 20 percent | 8,276 | −10.1 (1.4) | −12.5 | 27.6 |
-| Best 50 wallets | 499 | −16.1 (2.8) | −23.9 | 21.6 |
+| Above 0 | 98,603 | −4.8 (0.6) | −6.9 | 33.8 |
+| Above 5 percent | 44,659 | −6.1 (0.9) | −9.8 | 31.8 |
+| Above 10 percent | 23,397 | −7.1 (1.2) | −10.3 | 30.4 |
+| Above 20 percent | 9,501 | −8.8 (1.4) | −12.8 | 27.3 |
+| Best 50 wallets | 429 | −17.2 (3.0) | −25.6 | 23.3 |
 
-A natural objection is that one should choose the wallets by the past result of their copies and not by their own result. We tried this in addition to the declared rules. Wallets whose copies had a positive average in the first half, with at least 10 copies, lose 5.4 percent per copy in the second. The more demanding the selection, the worse the later result, down to −16.1 percent for the 50 wallets with the best past copies. In the first half the copies of good wallets had a mean of 0.7 percent, which is not different from zero even in the period used to choose them.
+A natural objection is that one should choose the wallets by the past result of their copies and not by their own result. We tried this in addition to the declared rules. Wallets whose copies had a positive average in the first half, with at least 10 copies, lose 4.8 percent per copy in the second. The more demanding the selection, the worse the later result, down to −17.2 percent for the 50 wallets with the best past copies. In the first half the copies of good wallets had a mean of 0.8 percent, which is not different from zero even in the period used to choose them.
 
 ## What we conclude
 

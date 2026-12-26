@@ -80,7 +80,7 @@ Study 1. Accounts of all wallets, added up by window, type of coin, outcome, rol
 | `window` | time from the creation covered by the accounts: `10m`, `1h` or `6h` |
 | `coin_type` | `standard` or `special mode` |
 | `outcome` | `not graduated`, `graduated later` or `completed in creation block`, within the window |
-| `role` | position of the wallet at its first purchase in the coin: `creator`, `same block`, `within 5 s`, `5-60 s`, `1-10 min`, `after 10 min`, `pool only`; then `never bought` (wallets that sold tokens received from others), `agent` (the automatic agent of special-mode coins), `unattributed` (net change of the pool before its first recorded trade), `unknown source` (difference between two consecutive balances with no recorded trade) |
+| `role` | position of the wallet at its first purchase in the coin: `creator`, `same block`, `within 5 s`, `5-60 s`, `1-10 min`, `after 10 min`, `pool only`; then `never bought` (wallets that sold tokens received from others), `agent` (the automatic agent of special-mode coins), `platform` (purchases that the platform makes in the pool after graduation with the SOL it has set aside, whose tokens are destroyed), `unattributed` (net change of the pool before its first recorded trade), `unknown source` (difference between two consecutive balances with no recorded trade) |
 | `hour_group` | code of the hour of creation |
 | `pairs`, `pairs_ahead` | pairs of wallet and coin, and those with a positive result |
 | `bought_sol`, `sold_sol` | purchases and sales, before fees; for `unattributed` and `unknown source` they are net changes and can be negative |
@@ -163,12 +163,26 @@ Studies 4 and 7. One row for each graduated coin with a pool in the recording.
 |:--|:--|
 | `class` | `graduated later`, `completed in creation block` or `special mode` |
 | `hour_group` | code of the hour of graduation |
-| `first_seen_s`, `first_seen_sol` | seconds from graduation to the first recorded state of the pool, and SOL in the pool at that moment |
+| `first_seen_s`, `first_seen_sol`, `first_seen_effective_sol` | seconds from graduation to the first recorded state of the pool, SOL in the pool at that moment, and effective reserve at the same moment |
 | `price_1m` to `price_24h` | price at the given time after graduation, divided by the theoretical opening price of the pool (84.99 SOL for 206.9 million tokens) |
 | `ret_in1m_out5m` to `ret_in1h_out24h` | return of a purchase at the first time after graduation, sold after the second time; for `out24h` the sale is 23.6 hours after graduation |
-| `pool_sol_ratio_in5m_out1h` to `pool_sol_ratio_in1h_out24h` | SOL in the pool at the sale divided by SOL in the pool at the purchase |
+| `share_value_in5m_out1h` to `share_value_in1h_out24h` | value of a share of the pool at the second time divided by its value at the first, equation (1) of study 10 |
+| `sol_ratio_in5m_out1h` to `sol_ratio_in1h_out24h` | SOL in the pool at the second time divided by SOL in the pool at the first |
 | `largest_one_block_fall` | largest fall of the price between a block and the next recorded one, in the first 24 hours |
 | `minutes_to_that_fall` | minutes from graduation to that fall |
+
+### 04_pool_price_check.csv
+
+Comparison of the recorded trades of at least 0.05 SOL with the price computed in two ways, from the SOL balance of the pool alone and from the effective reserve. The reserve of each trade is estimated only from the trades that came before it. The error is the amount of SOL that the trade should have moved, or its effective reserve, divided by the recorded one, minus 1, in percent. See the [common definitions](../studies/00-definitions.md) and [data that misled us](../mistakes/05-data-that-misled.md).
+
+| Column | Meaning |
+|:--|:--|
+| `coin_type`, `side` | `standard` or `special mode`; `purchase` or `sale` |
+| `sol_in_pool_from`, `sol_in_pool_to` | class of the SOL balance of the pool before the trade |
+| `trades`, `coins` | number of trades and of coins |
+| `median_effective_over_balance` | median of the effective reserve divided by the SOL balance |
+| `balance_only_error_median`, `balance_only_within_1_1` | median error with the balance alone, and percentage of trades with an error below 1.1 percent |
+| `effective_error_median`, `effective_within_1_1`, `effective_error_p05`, `effective_error_p95` | the same for the effective reserve, with the fifth and the ninety-fifth percentile of the error |
 
 ### 05_wallets_both_halves.csv.gz
 
@@ -275,8 +289,11 @@ Study 10. One row for each new pool observed.
 | Column | Meaning |
 |:--|:--|
 | `window` | first or second period of observation |
+| `coin_type` | `standard` or `special mode` |
 | `sol_at_start` | SOL in the pool at the first observation, two significant digits |
-| `share_left_1h`, `share_left_6h`, `share_left_24h`, `share_left_72h` | SOL in the pool after the given time divided by SOL at the start |
+| `share_left_1h`, `share_left_6h`, `share_left_24h`, `share_left_72h` | value of a share of the pool after the given time divided by its value at the start, equation (1) of the study |
+| `sol_left_1h` to `sol_left_72h` | SOL in the pool after the given time divided by SOL at the start |
+| `kept_outside_1h` to `kept_outside_72h` | value after the given time of the same SOL and tokens kept outside the pool, divided by the value at the start |
 
 ### 11_liquidity_by_size.csv
 

@@ -6,7 +6,7 @@ A sharp rise attracts attention, and lists of the coins with the largest daily g
 
 ## Samples
 
-The first sample contains pools of the October recording that hold at least 20 SOL and are at least one hour old. We take the first time that the price exceeds the lowest price of the previous hour by 30 percent, which happens in 1,218 coins.
+The first sample contains pools of the October recording that hold at least 20 SOL and are at least one hour old. We take the first time that the price exceeds the lowest price of the previous hour by 30 percent, which happens in 1,178 coins. Prices follow the rule of the pool given in the [common definitions](00-definitions.md).
 
 The second sample contains six large memecoins with a long price history on a centralised exchange, from January 2021, or from the first listing, to November 2026. The event is a day with a closing price at least 30 percent above the previous one. There are 37 such days. These six coins were selected because they are large today. A coin that had the same jumps and later disappeared is not in the sample, and the results are therefore biased upwards by an amount that we cannot measure.
 
@@ -20,7 +20,7 @@ In the second sample one event is a day with a gain of 392 percent, the largest 
 
 ## Results
 
-In the recent coins the purchase after a jump loses on average 17.2 percent (2.6) in one hour and 40.7 percent in six (Table 1). The median loss after one hour is 31.2 percent, and 27.0 percent of the trades are ahead. Without the best five the mean falls to −20.5 percent.
+In the recent coins the purchase after a jump loses on average 17.0 percent (2.2) in one hour and 38.0 percent in six (Table 1). The median loss after one hour is 25.3 percent, and 26.8 percent of the trades are ahead. Without the best five the mean falls to −19.9 percent.
 
 **Table 1. Buying after a jump of 30 percent**
 
@@ -29,17 +29,17 @@ In the recent coins the purchase after a jump loses on average 17.2 percent (2.6
 | Sale after | Trades | Mean | Median | Won, % | Mean without the best five |
 |:--|--:|--:|--:|--:|--:|
 | *All coins* | | | | | |
-| 1 hour | 1,213 | −17.2 (2.6) | −31.2 | 27.0 | −20.5 |
-| 6 hours | 1,192 | −40.7 (3.1) | −73.4 | 16.4 | −45.1 |
-| To 24 hours after graduation | 1,133 | −44.6 (6.6) | −89.9 | 11.7 | −56.9 |
+| 1 hour | 1,172 | −17.0 (2.2) | −25.3 | 26.8 | −19.9 |
+| 6 hours | 1,150 | −38.0 (2.7) | −61.7 | 16.2 | −42.1 |
+| To 24 hours after graduation | 1,095 | −42.3 (5.6) | −78.8 | 12.0 | −53.3 |
 | *Graduated later* | | | | | |
-| 1 hour | 999 | −12.4 (2.9) | −29.1 | 26.9 | −16.0 |
-| 6 hours | 986 | −38.2 (3.3) | −67.7 | 16.1 | −42.9 |
-| To 24 hours after graduation | 929 | −48.1 (5.1) | −86.8 | 12.3 | −57.2 |
+| 1 hour | 964 | −12.7 (2.3) | −23.8 | 26.5 | −15.6 |
+| 6 hours | 950 | −35.1 (2.9) | −56.1 | 15.9 | −39.3 |
+| To 24 hours after graduation | 897 | −44.2 (4.3) | −73.2 | 12.8 | −51.5 |
 | *Completed in the creation block* | | | | | |
-| 1 hour | 213 | −39.1 (6.2) | −95.4 | 27.2 | −49.5 |
-| 6 hours | 205 | −52.3 (8.8) | −99.9 | 18.0 | −67.7 |
-| To 24 hours after graduation | 203 | −28.1 (27.2) | −99.9 | 9.4 | −80.7 |
+| 1 hour | 207 | −36.9 (6.2) | −82.4 | 28.5 | −46.7 |
+| 6 hours | 199 | −51.8 (8.4) | −98.7 | 17.6 | −65.7 |
+| To 24 hours after graduation | 197 | −33.6 (23.8) | −98.8 | 8.1 | −81.0 |
 
 ![Figure 1](../figures/after-a-jump.png)
 
@@ -70,7 +70,7 @@ In the six large memecoins the average after a jump is positive (Table 2). It is
 
 ## What we conclude
 
-Among recent coins, buying after a jump loses about as much as buying without any signal. For later graduates the average loss in one hour is 12.4 percent after a jump and 13.9 percent for a purchase made in every coin one hour after graduation (study 4). We found no holding time that changes this result. Among six coins that are known to have survived and grown, the days that follow a large jump have a positive average with a large uncertainty. Among our tests of purchases open to anyone, this is the only one with a mean more than two standard errors above zero. It rests on a small number of episodes in coins chosen with hindsight, and we do not consider it as evidence of a usable strategy. A fair test would need the list of all coins that were large at each date in the past, including those that later failed.
+Among recent coins, a jump gives no advantage to the buyer. For later graduates the average loss in one hour is 12.7 percent after a jump, against 7.5 percent for a purchase made in every coin one hour after graduation (study 4). The comparison is not exact, because the second group contains many pools in which nobody trades any more and the loss is only the cost of trading. The result is negative for the three holding times that we tried. Among six coins that are known to have survived and grown, the days that follow a large jump have a positive average with a large uncertainty. Among our tests of purchases open to anyone, this is the only one with a mean more than two standard errors above zero. It rests on a small number of episodes in coins chosen with hindsight, and we do not consider it as evidence of a usable strategy. A fair test would need the list of all coins that were large at each date in the past, including those that later failed.
 
 ## What we do not know
 

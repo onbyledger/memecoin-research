@@ -2,86 +2,88 @@
 
 ## Question
 
-Every trade in a pool pays a fee, and part of it goes to those who provide the pool with SOL and tokens. A new pool is traded intensely. In the October recording the median coin that graduated after the creation block has 1,913 recorded trades in its pool during the first hour, for a total of 716 SOL, while the pool opens with 85 SOL. We ask what would have happened to a deposit made at the opening.
+Every trade in a pool pays a fee, and part of it goes to those who provide the pool with SOL and tokens. A new pool is traded intensely. In the October recording the median coin that graduated after the creation block has 1,913 recorded trades in its pool during the first hour, for a total of 716 SOL, while the pool opens with 67.41 SOL. We ask what would have happened to a deposit made at the opening.
 
 ## Samples
 
-The first sample was collected in November 2026. We listed the coins that graduated in two consecutive groups of days at the beginning of the month and followed the pools with SOL as their currency, 31 in the first group and 23 in the second, reading the balances from a public node after 1, 6, 24 and 72 hours. The first group was used to understand the structure of the pools, and the second was opened only after the question had been written down. Some balances could not be recovered, so the number of pools changes slightly with the horizon.
+The first sample was collected in November 2026. We listed the coins that graduated in two consecutive groups of days at the beginning of the month and followed the pools with SOL as their currency, 31 in the first group and 23 in the second, reading the balances from a public node after 1, 6, 24 and 72 hours. The first group was used to understand the structure of the pools, and the second was opened only after the question had been written down. Some balances could not be recovered, so the number of pools changes slightly with the horizon. Of the 54 pools, 23 belong to standard coins and 31 to special-mode coins. The first open with 67.41 SOL or slightly more, the second with 0.18 SOL in the median case.
 
 The second sample is the October recording, with the pools of all standard coins that graduated.
 
 ## Method
 
-A pool of this type keeps the product of its two balances constant, apart from the fees that are added to it. The holder of a share $w$ of a pool with $s$ SOL owns $ws$ SOL and tokens that are worth the same amount at the current price, so that the value of the share is $2ws$. If no liquidity is added or removed, the value of a deposit changes in proportion to the SOL balance, and
+The holder of a share $w$ of a pool with $s$ SOL and $M$ tokens owns $ws$ SOL and $wM$ tokens. The price of the pool is $(s+v)/M$, where $v$ is the 17.58 SOL that the platform sets aside for a standard coin and zero for a special-mode coin, as explained in the [common definitions](00-definitions.md). The tokens are therefore worth $w(s+v)$ and the whole share $w(2s+v)$. If no liquidity is added or removed, the value of a deposit changes by the factor
 
 $$
-\frac{V_t}{V_0}=\frac{s_t}{s_0} \tag{1}
+\frac{V_t}{V_0}=\frac{2s_t+v}{2s_0+v} \tag{1}
 $$
 
-This ratio already includes the fees left in the pool for the liquidity providers. It does not include the cost of buying the tokens for the deposit or the loss from selling them at the end, which would lower the result.
+This ratio already includes the fees left in the pool for the liquidity providers. It does not include the cost of buying the tokens for the deposit or the loss from selling them at the end, which would lower the result. The tokens are valued at the price of the pool, and in a standard coin this price does not fall below a minimum even when there is almost no SOL left to pay for them. For this reason we also report how much of the deposited SOL remains in the pool.
 
-In all 54 pools of the November sample the only liquidity was the initial deposit made by the platform, whose shares had been destroyed. Nobody else had added liquidity. The calculation is therefore about a hypothetical provider, and we assume that a small deposit would not have changed the trades.
+We compare the deposit with the same SOL and tokens kept outside the pool. At the opening price a deposit in a standard pool consists of 44 percent of SOL and 56 percent of tokens. In special-mode pools the two parts are equal.
+
+In all the pools of the November sample the only liquidity was the initial deposit made by the platform, whose shares had been destroyed. Nobody else had added liquidity. The calculation is therefore about a hypothetical provider, and we assume that a small deposit would not have changed the trades.
 
 ## An example
 
-One of the pools had 68 SOL at the start and 1.89 SOL after 24 hours. A deposit worth 10 SOL at the start, half in SOL and half in tokens, would have been worth 0.28 SOL.
+The standard pool closest to the median after one day opened with 67.41 SOL and had 0.61 SOL after 24 hours. From the equation, the value of a share was $(2\times0.61+17.58)/(2\times67.41+17.58)$, or 12.3 percent of the initial value. A deposit worth 10 SOL at the opening, with 4.42 in SOL and 5.58 in tokens, became 0.04 SOL and tokens worth 1.19 SOL at the price of the pool. The second amount is larger than all the SOL that the pool still contained, so that a holder could not have obtained it. Kept outside the pool, the initial SOL and tokens would have been worth 4.68 SOL at the same price.
 
 ## Results
 
-Table 1 gives the results. After one hour the median deposit had 12.3 percent of its initial value, and after 24 hours 10.9 percent. Of the 49 pools measured after 24 hours, none was above its initial value. The two groups of pools give almost the same median, 11.1 and 10.6 percent. Pools with more money at the start did worse. With at least 10 SOL the median share left after 24 hours was 0.9 percent.
+Table 1 gives the results. In standard coins the median deposit was worth 14.0 percent of its initial value after one hour and 12.4 percent after 24 hours. These values are close to the minimum of the equation for an empty pool, which is 11.5 percent. Of the SOL deposited, 2.8 percent was left in the median pool after one hour and 0.9 percent after 24. In special-mode coins the median values are 14.0 and 12.3 percent. After one hour 6 of 48 pools were above their initial value, and after 24 hours none of 49. The two groups of days give the same median after 24 hours, 12.3 percent.
 
 **Table 1. Value of a deposit made at the opening of the pool**
 
-*Notes.* Pools of coins that graduated in the first ten days of November 2026. The share is the SOL balance of the pool divided by the balance at the start, which for a constant-product pool equals the change in the value of a deposit, fees included. In percent of the deposit.
+*Notes.* Pools opened between 4 and 10 November 2026. The first four columns after the number of pools describe the value of the deposit as a percentage of the initial value, equation (1), fees included. A pool is in profit if this value is above 100. The next column is the median value of the same SOL and tokens kept outside the pool, and the last one is the median share of the deposited SOL that is still in the pool.
 
-| Time after the opening | Pools | Median | 25th percentile | 75th percentile | Pools in profit |
-|:--|--:|--:|--:|--:|--:|
-| *Panel A. First group* | | | | | |
-| 1 hour | 26 | 12.3 | 4.8 | 22.6 | 3 |
-| 6 hours | 25 | 11.7 | 2.2 | 15.3 | 0 |
-| 24 hours | 26 | 11.1 | 2.6 | 13.0 | 0 |
-| 72 hours | 25 | 10.8 | 1.8 | 12.1 | 0 |
-| *Panel B. Second group* | | | | | |
-| 1 hour | 22 | 12.4 | 3.5 | 26.1 | 3 |
-| 6 hours | 23 | 11.1 | 0.9 | 13.6 | 2 |
-| 24 hours | 23 | 10.6 | 0.9 | 12.8 | 0 |
-| 72 hours | 23 | 10.6 | 0.9 | 12.7 | 0 |
-| *Panel C. All pools* | | | | | |
-| 1 hour | 48 | 12.3 | 3.6 | 25.0 | 6 |
-| 6 hours | 48 | 11.5 | 1.0 | 14.4 | 2 |
-| 24 hours | 49 | 10.9 | 1.0 | 13.2 | 0 |
-| 72 hours | 48 | 10.8 | 1.0 | 12.4 | 0 |
+| Time after the opening | Pools | Median | 25th percentile | 75th percentile | Pools in profit | Kept outside | SOL left |
+|:--|--:|--:|--:|--:|--:|--:|--:|
+| *Panel A. Standard coins* | | | | | | | |
+| 1 hour | 22 | 14.0 | 12.3 | 162.0 | 6 | 47.1 | 2.8 |
+| 6 hours | 22 | 12.4 | 12.2 | 14.1 | 1 | 46.8 | 1.0 |
+| 24 hours | 21 | 12.4 | 12.2 | 13.6 | 0 | 46.8 | 0.9 |
+| 72 hours | 23 | 12.4 | 12.2 | 13.6 | 0 | 46.8 | 1.0 |
+| *Panel B. Special-mode coins* | | | | | | | |
+| 1 hour | 26 | 14.0 | 11.8 | 22.6 | 0 | 51.0 | 14.0 |
+| 6 hours | 26 | 13.1 | 11.8 | 22.6 | 1 | 50.8 | 13.1 |
+| 24 hours | 28 | 12.3 | 11.5 | 16.3 | 0 | 50.7 | 12.3 |
+| 72 hours | 25 | 12.3 | 11.1 | 13.3 | 0 | 50.7 | 12.3 |
+| *Panel C. All pools* | | | | | | | |
+| 1 hour | 48 | 14.0 | 12.2 | 25.0 | 6 | 50.7 | 12.3 |
+| 6 hours | 48 | 13.0 | 12.2 | 16.3 | 2 | 50.6 | 11.5 |
+| 24 hours | 49 | 12.3 | 12.1 | 14.3 | 0 | 50.6 | 10.9 |
+| 72 hours | 48 | 12.3 | 12.0 | 13.6 | 0 | 50.6 | 10.8 |
 
 ![Figure 1](../figures/opening-liquidity.png)
 
-**Figure 1.** Value of a deposit made at the opening of the pool as a share of the initial value, for the November sample. Each point is a pool and the horizontal bars are medians. The vertical axis is logarithmic.
+**Figure 1.** Value of a deposit made at the opening of the pool as a share of the initial value, for the November sample. Each point is a pool, grey for standard coins and white for special-mode coins, and the horizontal bars are medians of all pools. The vertical axis is logarithmic.
 
-Someone who simply kept half of the money in SOL and half in tokens would have been left with about 51 percent, that is with the SOL and almost nothing else. The provider of liquidity did worse, because the pool sells SOL and buys tokens during the whole fall. The fees did not come close to covering the difference.
+Someone who kept the same SOL and tokens outside the pool would have been left with 50.6 percent of the initial value after 24 hours in the median case, that is with the SOL and almost nothing else. The deposit was worth less than this in 48 of 49 pools, because a pool gives SOL and receives tokens during the whole fall. The fees did not come close to covering the difference.
 
-The October recording gives the same picture on a larger number of pools (Table 2). From the fifth minute to the end of the first day the SOL balance falls to 6.6 percent of its value in the median later graduate and to 0.2 percent in the median coin completed at birth. It is higher at the end than at the beginning in 4.0 and 7.6 percent of cases.
+The October recording gives the same picture on a larger number of pools (Table 2). From the fifth minute to the end of the first day the value of a share falls to 19.9 percent in the median later graduate and to 3.8 percent in the median coin completed at birth. It is higher at the end than at the beginning in 4.1 and 7.7 percent of cases.
 
-**Table 2. Share of SOL left in the pool, October recording**
+**Table 2. Value of a deposit made later, October recording**
 
-*Notes.* Ratio of the SOL balance of the pool at the second time to the balance at the first, in percent. All pools seen in the recording, including those created by coins completed in the creation block.
+*Notes.* Value of a share of the pool at the second time as a percentage of its value at the first, fees included. All pools of standard coins seen in the recording. The last column is the median ratio of the SOL balances of the pool.
 
-| Interval | Pools | Median | Mean | Above 100, % |
-|:--|--:|--:|--:|--:|
-| *Graduated later* | | | | |
-| From 5 minutes after graduation, 1 hour later | 3,051 | 14.9 | 42.5 | 11.7 |
-| From 5 minutes after graduation, 24 hours after graduation | 2,847 | 6.6 | 22.8 | 4.0 |
-| From 1 hour after graduation, 1 hour later | 3,181 | 98.5 | 91.5 | 17.4 |
-| From 1 hour after graduation, 24 hours after graduation | 2,978 | 81.2 | 72.0 | 9.2 |
-| *Completed in the creation block* | | | | |
-| From 5 minutes after graduation, 1 hour later | 4,739 | 0.4 | 32.9 | 21.8 |
-| From 5 minutes after graduation, 24 hours after graduation | 4,478 | 0.2 | 12.9 | 7.6 |
-| From 1 hour after graduation, 1 hour later | 5,063 | 100.0 | 92.7 | 18.4 |
-| From 1 hour after graduation, 24 hours after graduation | 4,804 | 100.0 | 87.3 | 15.7 |
+| Interval | Pools | Median | Mean | Above 100, % | SOL left |
+|:--|--:|--:|--:|--:|--:|
+| *Graduated later* | | | | | |
+| From 5 minutes after graduation, 1 hour later | 3,051 | 31.7 | 51.8 | 11.9 | 14.9 |
+| From 5 minutes after graduation, 24 hours after graduation | 2,847 | 19.9 | 34.6 | 4.1 | 6.6 |
+| From 1 hour after graduation, 1 hour later | 3,181 | 99.7 | 94.1 | 17.7 | 98.5 |
+| From 1 hour after graduation, 24 hours after graduation | 2,978 | 94.8 | 80.9 | 9.8 | 81.2 |
+| *Completed in the creation block* | | | | | |
+| From 5 minutes after graduation, 1 hour later | 4,739 | 7.9 | 37.5 | 21.9 | 0.4 |
+| From 5 minutes after graduation, 24 hours after graduation | 4,478 | 3.8 | 18.3 | 7.7 | 0.2 |
+| From 1 hour after graduation, 1 hour later | 5,063 | 100.0 | 93.0 | 18.7 | 100.0 |
+| From 1 hour after graduation, 24 hours after graduation | 4,804 | 100.0 | 86.1 | 16.7 | 100.0 |
 
-A provider who waits for one hour avoids most of the fall. In later graduates the median pool then loses only 1.5 percent in the following hour, but the volume and the fees are also much lower, and the share of pools that grow in the rest of the day is 9.2 percent.
+A provider who waits for one hour avoids most of the fall. In later graduates the median share then loses only 0.3 percent in the following hour, but by that time most of the trading is over. In the median pool the first hour contains 99 percent of the volume of the first day. The value of a share is higher at the end of the day than after the first hour in 9.8 percent of cases.
 
 ## What we conclude
 
-Providing liquidity to a coin that has just graduated is equivalent to buying the coin gradually while it falls. The fees are included in the calculation, and they do not compensate the value that leaves the pool. The absence of outside providers in all the pools that we examined is consistent with this result.
+Providing liquidity to a coin that has just graduated is equivalent to buying the coin gradually while it falls. The fees are included in the calculation, and they do not compensate for the value that leaves the pool. The absence of outside providers in all the pools that we examined is consistent with this result.
 
 ## What we do not know
 

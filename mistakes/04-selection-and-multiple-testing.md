@@ -6,11 +6,11 @@ When many strategies are tried, the best result is good in part because it is th
 
 ## The best of many rules
 
-In study 3 we tried 5,400 rules and 2,664 of them had enough trades in both halves. The rule with the highest mean in the first half gained 3.3 percent per trade on 152 trades. In the second half the same rule had a mean of −2.6 percent on 242. A reader who saw only the first number, without the number of rules that had been tried, could not know that it was the best of thousands.
+In study 3 we tried 5,400 rules and 2,664 of them had enough trades in both halves. The rule with the highest mean in the first half gained 4.7 percent per trade on 294 trades. In the second half the same rule had a mean of −6.1 percent on 434. A reader who saw only the first number, without the number of rules that had been tried, could not know that it was the best of thousands.
 
 A simple calculation gives an idea of what luck alone can produce. If 2,664 rules had no value and independent results, about 61 of them would have a t-statistic above 2 in a given half, and one or two would have it in both. The rules are not independent, because they trade the same coins, but the order of magnitude shows why a single good result has little meaning. In our case no rule reached a t-statistic of 2 in either half, since commissions and falling prices pull most of the averages below zero.
 
-The same reasoning has a limit that we have seen in the previous files. The two wrong versions of the test had 360 and 594 rules with a t-statistic above 3 in both halves. Statistical tests are designed to recognise luck and cannot recognise an error in the calculation. In our experience a very large t-statistic was more often the sign of an error than of a discovery.
+The same reasoning has a limit that we have seen in the previous files. The two wrong versions of the test had 360 and 644 rules with a t-statistic above 3 in both halves. Statistical tests are designed to recognise luck and cannot recognise an error in the calculation. In our experience a very large t-statistic was more often the sign of an error than of a discovery.
 
 ## The best of a few versions
 
@@ -18,7 +18,7 @@ The number of attempts does not need to be large. In study 12 we compared 16 ver
 
 ## Choosing people
 
-The selection of wallets follows the same rule. In study 5 we chose wallets by the average return of a simulated copy in the first half. By construction all of them had a positive average in that half. In the second half their copies lost 5.4 percent on average, and the stricter the selection was, the worse was the result. Copies of wallets whose past copies had earned more than 20 percent lost 10.1 percent, and those of the best 50 lost 16.1. The highest past averages belong to wallets with few copies and one or two extraordinary gains.
+The selection of wallets follows the same rule. In study 5 we chose wallets by the average return of a simulated copy in the first half. By construction all of them had a positive average in that half. In the second half their copies lost 4.8 percent on average, and the stricter the selection was, the worse was the result. Copies of wallets whose past copies had earned more than 20 percent lost 8.8 percent, and those of the best 50 lost 17.2. The highest past averages belong to wallets with few copies and one or two extraordinary gains.
 
 ## A filter that removes the losses
 

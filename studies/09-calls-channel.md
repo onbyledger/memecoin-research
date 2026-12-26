@@ -10,7 +10,7 @@ The history contains 31 calls published between 31 August and 27 October 2026. T
 
 ## Method
 
-For the past we downloaded the messages and the price history of each coin and simulated a purchase shortly after the time shown next to the message. For the present a program read every message a few seconds or minutes after its publication (40 seconds in the median case), read the price at which the coin could be bought, and followed it until the exit. No money was used. The main exit sells when the price doubles or when it falls by half. The other exits were recorded at the same time. We subtract from the final value 3 percent of it, as an allowance for the costs.
+For the past we downloaded the messages and the price history of each coin and simulated a purchase shortly after the time shown next to the message. For the present a program read every message a few seconds or minutes after its publication (40 seconds in the median case), read the price at which the coin could be bought, and followed it until the exit. No money was used. The main exit sells when the price doubles or when it falls by half. The other exits were recorded at the same time. We subtract from the final value 3 percent of it, as an allowance for the costs. For 26 recent coins with a pool on the platform, the program had read the price from the SOL balance of the pool alone. We have recomputed the value of their exits with the effective reserve of the [common definitions](00-definitions.md). The moment of the exit is still the one chosen by the program, and the mean return of all the calls changes by less than 0.1 percentage points.
 
 ## Results on past messages
 
@@ -34,32 +34,32 @@ The moment at which a reader could act lies between the two. The displayed time 
 
 ## Results live
 
-Table 2 gives the results of the live period. The mean return of the 92 calls is −56.9 percent (6.3) and the median is −85.5 percent. Only 12 calls reached double the price before falling by half.
+Table 2 gives the results of the live period. The mean return of the 92 calls is −56.8 percent (6.3) and the median is −85.5 percent. Only 12 calls reached double the price before falling by half.
 
 **Table 2. Buying every call of the channel, live and without money**
 
-*Notes.* Calls from 7 November to 23 December 2026. The price is the one read by the program after the message, and the exit is executed on the prices observed later. Net returns in percent, after costs of 3 percent of the final value. Simple standard errors in parentheses.
+*Notes.* Calls from 7 November to 23 December 2026. The price is the one read by the program after the message, and the exit is executed on the prices observed later. Net returns in percent, after costs of 3 percent of the final value. Simple standard errors in parentheses. The trailing stops were added to the program on 12 November and cover 84 calls.
 
 |  | Calls | Mean | Median | Won |
 |:--|--:|--:|--:|--:|
 | *Panel A. Sold at double or at half* | | | | |
-| All calls | 92 | −56.9 (6.3) | −85.5 | 12 |
+| All calls | 92 | −56.8 (6.3) | −85.5 | 12 |
 | Coins older than 1,000 hours | 63 | −85.7 (1.2) | −88.0 | 0 |
-| Newer coins | 29 | 5.9 (14.1) | −51.7 | 12 |
-| Stricter rule | 7 | 44.8 (32.1) | 94.0 | 5 |
+| Newer coins | 29 | 6.1 (13.8) | −49.7 | 12 |
+| Stricter rule | 7 | 44.4 (31.9) | 93.0 | 5 |
 | *Panel B. All calls, other exits* | | | | |
-| Half sold at double, half at five times | 92 | −59.8 (6.2) | −85.5 | 11 |
-| Trailing stop, 30 percent | 84 | −61.0 (4.3) | −85.3 | 10 |
-| Trailing stop, 40 percent | 84 | −61.1 (4.7) | −85.3 | 8 |
-| Trailing stop, 50 percent | 84 | −65.4 (4.1) | −85.5 | 4 |
+| Half sold at double, half at five times | 92 | −59.7 (6.2) | −85.5 | 11 |
+| Trailing stop, 30 percent | 84 | −60.9 (4.3) | −85.3 | 10 |
+| Trailing stop, 40 percent | 84 | −61.2 (4.6) | −85.3 | 8 |
+| Trailing stop, 50 percent | 84 | −65.2 (4.1) | −85.5 | 4 |
 
 ![Figure 1](../figures/calls-live.png)
 
 **Figure 1.** Net return of the 92 live calls with the exit at double or at half, in increasing order. White points are calls on coins that already existed for more than 1,000 hours.
 
-The calls are of two kinds, as Figure 1 shows. In 63 cases the coin was old, and 62 of these coins had been created more than a year before. The price rose for a few minutes around the message and then collapsed. None of these calls won, and the mean loss is 85.7 percent. The stop at half the price does not limit the loss to 50 percent, because the fall takes place in a single step and the next available price is much lower. In the other 29 calls the coin was recent. Of these 12 won, and the mean is 5.9 percent with a standard error of 14.1.
+The calls are of two kinds, as Figure 1 shows. In 63 cases the coin was old, and 62 of these coins had been created more than a year before. The price rose for a few minutes around the message and then collapsed. None of these calls won, and the mean loss is 85.7 percent. The stop at half the price does not limit the loss to 50 percent, because the fall takes place in a single step and the next available price is much lower. In the other 29 calls the coin was recent. Of these 12 won, and the mean is 6.1 percent with a standard error of 13.8.
 
-A stricter rule, written before the live period, accepted only recent coins that satisfied several conditions on the message and on the market. It made 7 purchases and won 5. With so few trades the standard error is 32.1 percentage points, and the result has no statistical value.
+A stricter rule, written before the live period, accepted only recent coins that satisfied several conditions on the message and on the market. It made 7 purchases and won 5. With so few trades the standard error is 31.9 percentage points, and the result has no statistical value.
 
 ## An example
 

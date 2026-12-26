@@ -20,7 +20,7 @@ In the second half we take all the coins in which some wallet other than the cre
 
 The coins of the suspects keep graduating more often than the others. In the second half they bought 424 coins early, and 31.1 percent of these graduated, against 1.1 percent of the other coins. The pattern is therefore not an accident of the first half.
 
-Following them does not pay. Table 1 shows that the 400 trades on all their coins have a mean return of −10.5 percent (2.8) and that 33.0 percent are ahead. This is worse than following the first buyer in the other coins, which returns −6.1 percent.
+Following them does not pay. Table 1 shows that the 400 trades on all their coins have a mean return of −7.2 percent (2.9) and that 33.5 percent are ahead. Following the first buyer in the other coins returns −6.0 percent (0.3), and the difference between the two is smaller than its standard error.
 
 **Table 1. Following wallets that look informed**
 
@@ -29,12 +29,12 @@ Following them does not pay. Table 1 shows that the 400 trades on all their coin
 |  | Trades | Reserve paid | Mean | Median | Won, % | Mean, sold after one hour |
 |:--|--:|--:|--:|--:|--:|--:|
 | *Coins bought early by a suspect wallet* | | | | | | |
-| All coins | 400 | 30.3 | −10.5 (2.8) | −13.0 | 33.0 | −37.0 (6.9) |
-| Only coins that graduated later | 110 | 61.2 | 17.0 (8.0) | −0.4 | 50.0 | 22.9 (24.7) |
+| All coins | 400 | 30.3 | −7.2 (2.9) | −12.8 | 33.5 | −31.2 (7.4) |
+| Only coins that graduated later | 110 | 61.2 | 29.2 (9.0) | 2.2 | 51.8 | 44.2 (26.5) |
 | Only coins that never graduated | 290 | 24.3 | −21.0 (3.6) | −18.1 | 26.6 | −59.7 (2.6) |
 | *Coins bought early by other wallets only* | | | | | | |
-| All coins | 25,005 | 2.6 | −6.1 (0.3) | −4.4 | 14.1 | −17.1 (0.6) |
-| Only coins that graduated later | 250 | 11.1 | 69.6 (19.4) | 7.8 | 55.6 | 270.3 (44.0) |
+| All coins | 25,005 | 2.6 | −6.0 (0.3) | −4.4 | 14.1 | −16.4 (0.7) |
+| Only coins that graduated later | 250 | 11.1 | 80.2 (21.7) | 8.4 | 56.0 | 339.4 (47.5) |
 | Only coins that never graduated | 24,755 | 2.6 | −6.9 (0.2) | −4.4 | 13.7 | −20.0 (0.4) |
 
 The reason is the price. A suspect buys 18 seconds after the creation in the median case, when the coin has already collected a large amount. Whoever follows it finds a reserve of 30.3 SOL in the median case, against 2.6 after the first buyers of the other coins. At the prices paid after a suspect, a buyer who holds to the end needs a probability of graduation of 34.0 percent on average, from equation (4) of the [definitions](00-definitions.md), and 27.5 percent of these coins graduate.
@@ -45,11 +45,11 @@ We can also ask whether the suspects know more than the reserve says. For each o
 
 **Figure 1.** Mean net return of a purchase made two blocks after a suspect wallet, or after the first buyer in the other coins, for all coins and for the two groups defined by what happened later. Bars are 95 percent confidence intervals from standard errors clustered by hour.
 
-If the same calculation is limited to the coins that graduated, the average becomes 17.0 percent, as Figure 1 shows. Our first study of this idea was made by mistake on a list of graduated coins only, and its result looked excellent. In coins without any suspect the same mistake produces an even larger gain, 69.6 percent. The gain comes from the knowledge that the coin will graduate, and the suspects have nothing to do with it.
+If the same calculation is limited to the coins that graduated, the average becomes 29.2 percent, as Figure 1 shows. Our first study of this idea was made by mistake on a list of graduated coins only, and its result looked excellent. In coins without any suspect the same mistake produces an even larger gain, 80.2 percent. The gain comes from the knowledge that the coin will graduate, and the suspects have nothing to do with it.
 
 ## An example
 
-Consider 100 coins bought by following a suspect, with the averages of Table 1. About 28 of them graduate and return 17.0 percent each, for a total of 4.7 units if one unit is invested in each coin. The other 72 do not graduate and return −21.0 percent each, for a total of −15.2. The sum is −10.5 units on 100. A report that showed only the first group would contain correct numbers and a wrong conclusion.
+Consider 100 coins bought by following a suspect, with the averages of Table 1. About 28 of them graduate and return 29.2 percent each, for a total of 8.0 units if one unit is invested in each coin. The other 72 do not graduate and return −21.0 percent each, for a total of −15.2. The sum is −7.2 units on 100. A report that showed only the first group would contain correct numbers and a wrong conclusion.
 
 ## What we conclude
 
